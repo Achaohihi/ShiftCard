@@ -636,6 +636,8 @@
 
     move-result-object v0
 
+    move v4, p0
+
     invoke-static {p0, v1}, Ltw/shiftcard/clock/Punch;->amount(IZ)Ljava/lang/String;
 
     move-result-object p0
@@ -644,6 +646,13 @@
 
     move-result-object p0
 
+    if-nez v1, :split_done
+    if-ltz v6, :split_done
+    if-ltz v4, :split_done
+    const-string v2, " \u5c0f\u6642"
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :split_done
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0

@@ -18,7 +18,7 @@ class Home{
  ArrayList<String> items=new ArrayList<>();items.add("複製明細");items.add(a.exact?"改用半小時計算":"改用實際分鐘計算");
  for(int k=0;k<2;k++)if(a.scans[k]!=null)items.add("重新辨識"+(k==0?"正面":"反面"));
  items.add("清除這張卡");
- new AlertDialog.Builder(a).setTitle("打卡小計  ·  v1.3").setItems(items.toArray(new String[0]),new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int i){
+ new AlertDialog.Builder(a).setTitle("打卡小計  ·  v1.3.1").setItems(items.toArray(new String[0]),new DialogInterface.OnClickListener(){public void onClick(DialogInterface d,int i){
  if(i==0){
  StringBuilder s=new StringBuilder("日期\t早班\t晚班\t工時\t遲到\n");int n=0;
  for(int j=0;j<31;j++){String[] u=a.used(j);if(a.empty(u))continue;n+=Read.day(u);s.append((j+1)+"日\t"+Main.pair(u,0)+"\t"+Main.pair(u,2)+"\t"+Punch.split(u)+"\t"+status(a.punches(j))+"\n");}
@@ -79,7 +79,7 @@ class Home{
  }
  if(seen==0){TextView msg=a.t(a.filter==2?"沒有需留意的日期":"沒有打卡紀錄",14,Main.gray,false);a.pad(msg,16,18);a.add(list,msg,0);}
  }
- TextView foot=a.t("超 製作   ·   v1.3",12,Main.gray,false);foot.setGravity(17);a.pad(foot,0,12);a.add(body,foot,8);
+ TextView foot=a.t("超 製作   ·   v1.3.1",12,Main.gray,false);foot.setGravity(17);a.pad(foot,0,12);a.add(body,foot,8);
  final int target=y;scroll.post(new Runnable(){public void run(){scroll.scrollTo(0,target);}});
  }
 }

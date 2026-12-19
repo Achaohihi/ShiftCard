@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="330" viewBox="0 0 1080 330" role="img" aria-label="打卡小計，早晚班分開算">
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#063e39"/><stop offset="1" stop-color="#087364"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#93dfc6" opacity=".28"/></pattern>
+</defs>
+<rect width="1080" height="330" rx="26" fill="url(#bg)"/>
+<path d="M530 330L790 0H1080V330Z" fill="url(#dots)"/>
+<g font-family="Arial, Noto Sans TC, Microsoft JhengHei, sans-serif">
+<g transform="translate(58 49)">
+<rect width="44" height="52" rx="4" fill="white"/>
+<path d="M8 12H35M8 23H21M8 34H17" stroke="#075950" stroke-width="4"/>
+<circle cx="37" cy="37" r="15" fill="#ffbf60"/><path d="M37 28V37L44 42" fill="none" stroke="#173932" stroke-width="4"/>
+</g>
+<text x="133" y="86" font-size="25" letter-spacing="5" font-weight="bold" fill="#bcf4df">SHIFTCARD</text>
+<text x="53" y="196" font-size="80" font-weight="bold" fill="white" letter-spacing="4">打卡小計</text>
+<text x="59" y="262" font-size="31" fill="#d4f8eb">拍下打卡紙，早晚班分開算。</text>
+<g transform="translate(622 41)">
+<rect x="13" y="12" width="386" height="248" rx="22" fill="#062e2d" opacity=".36"/>
+<rect width="386" height="248" rx="22" fill="#fafefa"/>
+<g font-size="25" fill="#244540"><text x="31" y="57">早班</text><text x="31" y="113">晚班</text></g>
+<g fill="#183b36" font-size="30" text-anchor="end"><text x="355" y="58">09:30 – 15:00</text><text x="355" y="114">16:30 – 22:00</text></g>
+<path stroke="#abcbc1" stroke-dasharray="7 7" stroke-width="2" d="M21 146H365"/>
+<text x="30" y="205" font-size="24" fill="#497166">工時</text>
+<text x="355" y="211" text-anchor="end" font-size="45" font-weight="bold" fill="#075950">5+5 小時</text>
+</g></g></svg>
