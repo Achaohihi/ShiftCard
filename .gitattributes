@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.so binary
+*.bin binary
+*.onnx binary
+*.jar binary
+*.part* binary
+*.apk binary

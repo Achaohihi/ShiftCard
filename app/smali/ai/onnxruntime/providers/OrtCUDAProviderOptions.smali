@@ -1,0 +1,223 @@
+.class public final Lai/onnxruntime/providers/OrtCUDAProviderOptions;
+.super Lai/onnxruntime/providers/StringConfigProviderOptions;
+.source "OrtCUDAProviderOptions.java"
+
+
+# static fields
+.field private static final PROVIDER:Lai/onnxruntime/OrtProvider;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 18
+    sget-object v0, Lai/onnxruntime/OrtProvider;->CUDA:Lai/onnxruntime/OrtProvider;
+
+    sput-object v0, Lai/onnxruntime/providers/OrtCUDAProviderOptions;->PROVIDER:Lai/onnxruntime/OrtProvider;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lai/onnxruntime/OrtException;
+        }
+    .end annotation
+
+    .line 26
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lai/onnxruntime/providers/OrtCUDAProviderOptions;-><init>(I)V
+
+    .line 27
+    return-void
+.end method
+
+.method public constructor <init>(I)V
+    .locals 3
+    .param p1, "deviceId"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lai/onnxruntime/OrtException;
+        }
+    .end annotation
+
+    .line 36
+    sget-object v0, Lai/onnxruntime/providers/OrtCUDAProviderOptions;->PROVIDER:Lai/onnxruntime/OrtProvider;
+
+    new-instance v1, Lai/onnxruntime/providers/OrtCUDAProviderOptions$$ExternalSyntheticLambda0;
+
+    invoke-direct {v1}, Lai/onnxruntime/providers/OrtCUDAProviderOptions$$ExternalSyntheticLambda0;-><init>()V
+
+    invoke-static {v0, v1}, Lai/onnxruntime/providers/OrtCUDAProviderOptions;->loadLibraryAndCreate(Lai/onnxruntime/OrtProvider;Lai/onnxruntime/OrtProviderOptions$OrtProviderSupplier;)J
+
+    move-result-wide v0
+
+    invoke-direct {p0, v0, v1}, Lai/onnxruntime/providers/StringConfigProviderOptions;-><init>(J)V
+
+    .line 37
+    if-ltz p1, :cond_0
+
+    .line 42
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, ""
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 43
+    .local v0, "id":Ljava/lang/String;
+    iget-object v1, p0, Lai/onnxruntime/providers/OrtCUDAProviderOptions;->options:Ljava/util/Map;
+
+    const-string v2, "device_id"
+
+    invoke-interface {v1, v2, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 44
+    return-void
+
+    .line 38
+    .end local v0    # "id":Ljava/lang/String;
+    :cond_0
+    invoke-virtual {p0}, Lai/onnxruntime/providers/OrtCUDAProviderOptions;->close()V
+
+    .line 39
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "Device id must be non-negative, received "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method private static native create(J)J
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lai/onnxruntime/OrtException;
+        }
+    .end annotation
+.end method
+
+.method static synthetic lambda$new$0()J
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lai/onnxruntime/OrtException;
+        }
+    .end annotation
+
+    .line 36
+    invoke-static {}, Lai/onnxruntime/providers/OrtCUDAProviderOptions;->getApiHandle()J
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Lai/onnxruntime/providers/OrtCUDAProviderOptions;->create(J)J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+
+# virtual methods
+.method public bridge synthetic add(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lai/onnxruntime/OrtException;
+        }
+    .end annotation
+
+    .line 17
+    invoke-super {p0, p1, p2}, Lai/onnxruntime/providers/StringConfigProviderOptions;->add(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method protected native applyToNative(JJ[Ljava/lang/String;[Ljava/lang/String;)V
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lai/onnxruntime/OrtException;
+        }
+    .end annotation
+.end method
+
+.method protected native close(JJ)V
+.end method
+
+.method public bridge synthetic getOptionsString()Ljava/lang/String;
+    .locals 1
+
+    .line 17
+    invoke-super {p0}, Lai/onnxruntime/providers/StringConfigProviderOptions;->getOptionsString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public getProvider()Lai/onnxruntime/OrtProvider;
+    .locals 1
+
+    .line 48
+    sget-object v0, Lai/onnxruntime/providers/OrtCUDAProviderOptions;->PROVIDER:Lai/onnxruntime/OrtProvider;
+
+    return-object v0
+.end method
+
+.method public bridge synthetic parseOptionsString(Ljava/lang/String;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lai/onnxruntime/OrtException;
+        }
+    .end annotation
+
+    .line 17
+    invoke-super {p0, p1}, Lai/onnxruntime/providers/StringConfigProviderOptions;->parseOptionsString(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public bridge synthetic toString()Ljava/lang/String;
+    .locals 1
+
+    .line 17
+    invoke-super {p0}, Lai/onnxruntime/providers/StringConfigProviderOptions;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method

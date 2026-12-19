@@ -1,0 +1,26 @@
+name: Publish ShiftCard v1.3
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v1.3.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Achaohihi/ShiftCard' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify both signed packages
+        run: |
+          bash assemble.sh
+          cp packages/ShiftCard-v1.3-arm64.apk .
+          sha256sum -c SHA256SUMS
+      - name: Publish verified APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.3 ShiftCard-v1.3-arm64.apk ShiftCard-v1.3-universal.apk SHA256SUMS --target "$GITHUB_SHA" --title '打卡小計 v1.3' --notes '超 製作 · Android 8.0 以上。一般 64 位元手機請下載 arm64，其他裝置請選 universal。'

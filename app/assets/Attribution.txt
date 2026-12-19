@@ -1,0 +1,2 @@
+Name recognition uses the PaddleOCR ch_PP-OCRv4 recognition model distributed as ONNX by RapidOCR (rapidocr-onnxruntime 1.4.4). Apache License 2.0, see Paddle-LICENSE.txt. Dictionary mapped to traditional Chinese using OpenCC (Apache License 2.0).
+ONNX Runtime for Android 1.22.0 (Microsoft), see ORT-LICENSE.txt and ORT-Notices.txt.
